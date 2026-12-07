@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leo Wong | Projects in AI, Data, and Software</title>
+<meta name="description" content="Portfolio of Leo Wong, UCLA Statistics &amp; Data Science student building AI tools, data analyses, and NASA-funded research.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#F5F5F7; --card:#FFFFFF; --ink:#1D1D1F; --muted:#6E6E73; --line:#D2D2D7;
+    --blue:#0071E3; --blue-ink:#FFFFFF; --green:#1D8A5B; --navbg:rgba(245,245,247,.78);
+    --g1:linear-gradient(135deg,#DCE8FF,#EADCFF); --g2:linear-gradient(135deg,#FFE3D1,#FFD3E2);
+    --g3:linear-gradient(135deg,#D5F3E6,#D8EEFF); --g4:linear-gradient(135deg,#FFF1C9,#FFDCCB);
+    --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  :root[data-theme="dark"] {
+    --bg:#000000; --card:#1D1D1F; --ink:#F5F5F7; --muted:#A1A1A6; --line:#3A3A3C;
+    --blue:#2997FF; --blue-ink:#000000; --green:#5BD3A0; --navbg:rgba(0,0,0,.72);
+    --g1:linear-gradient(135deg,#1B2A4D,#2F2250); --g2:linear-gradient(135deg,#4A2B22,#4B2336);
+    --g3:linear-gradient(135deg,#17392D,#173247); --g4:linear-gradient(135deg,#4A3D17,#4A2B22);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root[data-theme="auto"] {
+      --bg:#000000; --card:#1D1D1F; --ink:#F5F5F7; --muted:#A1A1A6; --line:#3A3A3C;
+      --blue:#2997FF; --blue-ink:#000000; --green:#5BD3A0; --navbg:rgba(0,0,0,.72);
+      --g1:linear-gradient(135deg,#1B2A4D,#2F2250); --g2:linear-gradient(135deg,#4A2B22,#4B2336);
+      --g3:linear-gradient(135deg,#17392D,#173247); --g4:linear-gradient(135deg,#4A3D17,#4A2B22);
+    }
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:64px; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:17px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  a { color:var(--blue); text-decoration:none; } a:hover { text-decoration:underline; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+  .pipes { list-style:none; display:flex; flex-wrap:wrap; margin:0; padding:0; font-size:.9rem; color:var(--muted); }
+  .pipes li + li::before { content:"|"; margin:0 .65em; color:var(--line); }
+  .pipes a { color:inherit; } .pipes a:hover { color:var(--ink); }
+
+  /* Frosted nav */
+  nav { position:sticky; top:0; z-index:10; background:var(--navbg); backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid var(--line); }
+  nav .wrap { height:48px; display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:.82rem; }
+  nav strong { font-weight:600; }
+  nav ul { list-style:none; display:flex; gap:26px; margin:0; padding:0; }
+  nav ul a { color:var(--ink); opacity:.8; } nav ul a:hover { opacity:1; text-decoration:none; }
+  #theme { font:inherit; border:0; background:transparent; color:var(--ink); opacity:.8; cursor:pointer; padding:4px 0; }
+  #theme:hover { opacity:1; }
+
+  /* Hero */
+  header.hero { text-align:center; padding:84px 0 40px; }
+  h1 { font-weight:800; font-size:clamp(2.5rem,8.4vw,6.2rem); line-height:1.02; letter-spacing:-.045em; margin:0 auto 26px; max-width:15ch; }
+  .pill { display:inline-block; position:relative; vertical-align:middle; width:1.7em; height:.78em; margin:-.08em .06em 0; border-radius:999px; overflow:hidden; background:var(--g1); font-size:1em; }
+  .pill span { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:.4em; letter-spacing:-.02em; color:var(--blue); }
+  .pill img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 22%; }
+  .lede { font-size:clamp(1.1rem,2.2vw,1.45rem); line-height:1.35; color:var(--muted); max-width:34em; margin:0 auto 28px; font-weight:500; letter-spacing:-.01em; }
+  .btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:22px; }
+  .btn { font:inherit; font-size:1.02rem; padding:11px 24px; border-radius:999px; border:1.5px solid var(--blue); cursor:pointer; background:transparent; color:var(--blue); text-decoration:none; }
+  .btn.fill { background:var(--blue); color:var(--blue-ink); }
+  .btn:hover { text-decoration:none; filter:brightness(1.08); }
+  .hero .pipes { justify-content:center; }
+
+  /* Demo card */
+  .demo { background:var(--card); border-radius:28px; padding:26px 28px 22px; margin:44px auto 0; max-width:760px; text-align:left; }
+  .demo svg { width:100%; height:auto; display:block; }
+  .demo .bar { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:12px; font-size:.95rem; flex-wrap:wrap; }
+  .demo button { font:inherit; font-size:.9rem; border:0; background:var(--blue); color:var(--blue-ink); border-radius:999px; padding:7px 16px; cursor:pointer; }
+  #status { font-weight:600; } #status.ok { color:var(--green); } #status.bad { color:#E5484D; }
+  .demo .cap { margin:8px 0 0; font-size:.82rem; color:var(--muted); }
+
+  section { padding:84px 0 0; }
+  h2 { font-size:clamp(2rem,4.6vw,3rem); letter-spacing:-.035em; line-height:1.05; font-weight:800; margin:0 0 10px; text-align:center; }
+  .sub { color:var(--muted); text-align:center; max-width:36em; margin:0 auto 26px; font-size:1.05rem; }
+
+  /* Filters (segmented pills) */
+  .tools { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:0 0 10px; }
+  .tools button { font:inherit; font-size:.9rem; padding:7px 16px; border:0; background:var(--card); color:var(--ink); border-radius:999px; cursor:pointer; }
+  .tools button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+  #skillnote { min-height:1.6em; margin:0 0 14px; font-size:.9rem; color:var(--muted); text-align:center; }
+  #skillnote button { margin-left:8px; font:inherit; font-size:.8rem; padding:2px 11px; border:0; border-radius:999px; background:var(--card); color:var(--ink); cursor:pointer; }
+
+  /* Project tiles */
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+  .project { background:var(--card); border-radius:28px; overflow:hidden; display:flex; flex-direction:column; transition:opacity .25s, transform .25s; }
+  .project[hidden] { display:none; }
+  .project.dim { opacity:.28; }
+  .project.wide { grid-column:1/-1; flex-direction:row; }
+  .project.wide .media { flex:1.1; aspect-ratio:auto; min-height:300px; }
+  .project.wide .body { flex:1; display:flex; flex-direction:column; justify-content:center; }
+  .media { position:relative; aspect-ratio:16/10; color:#3D5BD9; }
+  .g1 { background:var(--g1); } .g2 { background:var(--g2); color:#D9467A; } .g3 { background:var(--g3); color:var(--green); } .g4 { background:var(--g4); color:#C2410C; }
+  :root[data-theme="dark"] .media { color:#9DB4FF; }
+  .media svg, .media img { position:absolute; inset:0; width:100%; height:100%; }
+  .media img { object-fit:cover; }
+  .body { padding:26px 28px 28px; }
+  .top { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  h3 { font-size:1.55rem; letter-spacing:-.025em; line-height:1.15; margin:0; font-weight:700; }
+  .date { font-size:.85rem; color:var(--muted); }
+  .stack { margin:12px 0; display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { font:inherit; font-size:.82rem; padding:4px 12px; border-radius:999px; border:0; background:var(--bg); color:var(--ink); cursor:pointer; }
+  .chip:hover { background:var(--blue); color:var(--blue-ink); }
+  .chip[aria-pressed="true"] { background:var(--blue); color:var(--blue-ink); }
+  .chip.plain { cursor:default; color:var(--muted); } .chip.plain:hover { background:var(--bg); color:var(--muted); }
+  .body p { margin:0 0 10px; color:var(--muted); }
+  details { margin:8px 0; }
+  summary { cursor:pointer; color:var(--blue); font-size:.95rem; }
+  details ul { margin:8px 0 0; padding-left:20px; color:var(--muted); }
+  .body .pipes { margin-top:10px; }
+
+  /* Experience rows */
+  .list { max-width:820px; margin:20px auto 0; }
+  .entry { display:grid; grid-template-columns:1fr auto; gap:2px 20px; padding:18px 0; border-top:1px solid var(--line); }
+  .entry:last-child { border-bottom:1px solid var(--line); }
+  .entry strong { font-weight:600; letter-spacing:-.01em; }
+  .entry .date { text-align:right; white-space:nowrap; }
+  .entry p { grid-column:1/-1; margin:2px 0 0; color:var(--muted); font-size:.98rem; }
+
+  .skillrows { max-width:820px; margin:20px auto 0; display:grid; gap:16px; }
+  .skillrow { display:grid; grid-template-columns:130px 1fr; gap:6px 20px; align-items:start; }
+  .skillrow b { font-weight:600; padding-top:5px; }
+  .skillrow div { display:flex; flex-wrap:wrap; gap:7px; }
+  .skillrow .chip { background:var(--card); }
+
+  /* Noticeable links: tinted pills with an arrow */
+  .body .pipes a, .entry a, .contactrow a, .sub a {
+    display:inline-block; padding:3px 13px; border-radius:999px; font-weight:500; font-size:.88rem;
+    color:var(--blue); background:color-mix(in srgb, var(--blue) 13%, transparent); text-decoration:none;
+    transition:background .15s, color .15s;
+  }
+  .body .pipes a::after, .entry a::after, .contactrow a::after { content:" \2197"; font-size:.85em; }
+  .body .pipes a:hover, .entry a:hover, .contactrow a:hover { background:var(--blue); color:var(--blue-ink); text-decoration:none; }
+  .contactrow { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center; font-size:.9rem; color:var(--muted); }
+  .contactrow a { font-size:.92rem; padding:5px 15px; }
+  .body p.note { font-size:.88rem; font-style:italic; }
+  .entry details { grid-column:1/-1; margin:6px 0 0; }
+  .entry p.role { color:var(--muted); font-style:italic; margin:0; }
+  footer a { text-decoration:underline; text-underline-offset:3px; }
+  .body .pipes li + li::before { content:none; } .body .pipes { gap:8px; }
+  /* Hero layout: text left, glowing photo right */
+  header.hero { text-align:left; }
+  .herogrid { display:grid; grid-template-columns:1.3fr .7fr; gap:56px; align-items:center; }
+  .herotext h1 { font-size:clamp(2.4rem,6vw,4.9rem); max-width:none; margin:0 0 22px; }
+  .herotext .lede { margin:0 0 28px; max-width:34em; }
+  .herotext .btns, .herotext .contactrow { justify-content:flex-start; }
+  .photo { position:relative; width:min(100%,340px); aspect-ratio:1; justify-self:center; }
+  .photo .ring { position:absolute; inset:-14px; border-radius:50%; background:conic-gradient(from 0deg,#2997ff,#a855f7,#22d3ee,#2997ff); filter:blur(18px); opacity:.6; animation:ringspin 9s linear infinite; }
+  .photo::before { content:""; position:absolute; inset:-7px; border-radius:50%; background:conic-gradient(from 0deg,#2997ff,#a855f7,#22d3ee,#2997ff); animation:ringspin 9s linear infinite; }
+  .photo .face { position:absolute; inset:0; border-radius:50%; overflow:hidden; background:var(--g1); box-shadow:0 0 0 4px var(--bg); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:4rem; color:var(--blue); letter-spacing:-.04em; }
+  .photo .face img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 20%; }
+  @keyframes ringspin { to { transform:rotate(360deg); } }
+  .fidget { font-size:inherit; line-height:1; display:inline-block; vertical-align:middle; width:.8em; height:.8em; margin:-.08em .06em 0; padding:0; border:0; background:none; color:var(--blue); cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .fidget svg { width:100%; height:100%; display:block; will-change:transform; }
+  @media (max-width:820px) {
+    header.hero { text-align:center; }
+    .herogrid { grid-template-columns:1fr; gap:36px; }
+    .photo { order:-1; width:min(62%,250px); }
+    .herotext .lede { margin-left:auto; margin-right:auto; }
+    .herotext .btns, .herotext .contactrow { justify-content:center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .photo .ring, .photo::before { animation:none; } }
+  footer { margin-top:96px; padding:24px 0 44px; border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; }
+
+  dialog#resume { width:min(900px,94vw); height:90vh; padding:0; border:0; border-radius:20px; background:var(--card); color:var(--ink); }
+  dialog#resume::backdrop { background:rgba(0,0,0,.55); backdrop-filter:blur(6px); }
+  dialog#resume .dbar { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 18px; border-bottom:1px solid var(--line); font-size:.9rem; flex-wrap:wrap; }
+  dialog#resume .dbar span { display:flex; gap:16px; align-items:center; }
+  dialog#resume .dbar button { font:inherit; border:0; background:var(--blue); color:var(--blue-ink); border-radius:999px; padding:5px 16px; cursor:pointer; }
+  dialog#resume iframe { width:100%; height:calc(100% - 54px); border:0; display:block; background:#fff; }
+
+  .js .reveal { opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease; }
+  .js .reveal.in { opacity:1; transform:none; }
+
+  @media (max-width:820px) {
+    .grid { grid-template-columns:1fr; }
+    .project.wide { flex-direction:column; } .project.wide .media { aspect-ratio:16/10; min-height:0; flex:none; }
+    nav ul { gap:16px; } nav strong { display:none; }
+    .skillrow { grid-template-columns:1fr; }
+    header.hero { padding-top:56px; }
+    .entry { grid-template-columns:1fr; } .entry .date { text-align:left; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior:auto; } .js .reveal { opacity:1; transform:none; transition:none; } .project { transition:none; }
+  }
+</style>
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <strong>Leo Wong</strong>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+    </ul>
+    <button id="theme" type="button" aria-label="Toggle dark mode">Dark</button>
+  </div>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="wrap">
+    <div class="herogrid">
+      <div class="herotext">
+        <h1>I build AI tools and analyze data <button type="button" class="fidget" id="fidget" aria-label="Spin the fidget spinner" title="Spin me"><svg viewBox="0 0 100 100" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="24" stroke-linecap="round"><line x1="50" y1="50" x2="50" y2="19"/><line x1="50" y1="50" x2="76.8" y2="65.5"/><line x1="50" y1="50" x2="23.2" y2="65.5"/></g>
+          <g fill="currentColor"><circle cx="50" cy="50" r="20"/><circle cx="50" cy="19" r="17"/><circle cx="76.8" cy="65.5" r="17"/><circle cx="23.2" cy="65.5" r="17"/></g>
+          <g fill="var(--bg)"><circle cx="50" cy="50" r="9"/><circle cx="50" cy="19" r="8"/><circle cx="76.8" cy="65.5" r="8"/><circle cx="23.2" cy="65.5" r="8"/></g>
+          <circle cx="50" cy="50" r="4" fill="currentColor"/>
+        </svg></button> that people use.</h1>
+        <p class="lede">Highly motivated student heading into the technology and marketing-data field, with extensive front-end experience. Proven success in research, running social media channels with millions of views, leading teams, and collaborating with researchers and professors.</p>
+        <div class="btns">
+      <button type="button" class="btn fill" id="openResume">View resume</button>
+      <a class="btn" href="mailto:leowuniv@gmail.com">Get in touch</a>
+    </div>
+        <div class="contactrow">
+      <a href="mailto:leowuniv@gmail.com">leowuniv@gmail.com</a>
+      <a href="https://linkedin.com/in/leowuniv">linkedin.com/in/leowuniv</a>
+      <a href="https://github.com/leowuniv">github.com/leowuniv</a>
+      <span>Bay Area</span>
+    </div>
+      </div>
+      <div class="photo">
+        <div class="ring"></div>
+        <div class="face"><span aria-hidden="true">LW</span><img src="images/profile.png" alt="Photo of Leo Wong" onerror="this.remove()"></div>
+      </div>
+    </div>
+
+    <div class="demo reveal" aria-label="Interactive demo">
+      <svg viewBox="0 0 320 120" role="img" aria-label="Simulated vibration sensor signal">
+        <line x1="0" y1="60" x2="320" y2="60" stroke="var(--line)"/>
+        <path id="wave" d="" fill="none" stroke="var(--blue)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+      <div class="bar">
+        <span>Machine status: <span id="status" class="ok">Healthy</span></span>
+        <button id="flip" type="button">Simulate a fault</button>
+      </div>
+      <p class="cap">Illustration of my MathWorks team project: classifying a spinning part as healthy or broken from its vibrations. The signal here is simulated.</p>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section id="projects">
+    <h2 class="reveal">Projects.</h2>
+    <p class="sub reveal">Filter by area, open a card for details, or tap any tool to see every project that uses it.</p>
+    <div class="tools reveal" id="filters" role="group" aria-label="Filter projects">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="ml" aria-pressed="false">Machine learning</button>
+      <button type="button" data-f="web" aria-pressed="false">Web and apps</button>
+      <button type="button" data-f="research" aria-pressed="false">Research and data</button>
+    </div>
+    <div id="skillnote" aria-live="polite"></div>
+
+    <!-- To use a real screenshot: save it as images/note-rack.png (etc.). It replaces the drawing automatically. -->
+    <div class="grid">
+    <article class="project wide reveal" data-t="web ml" data-s="python javascript html/css openai api">
+      <div class="media g1">
+        <svg viewBox="0 0 260 200" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <rect x="40" y="40" width="130" height="100" rx="10" fill="var(--card)" transform="rotate(-6 105 90)"/>
+          <rect x="60" y="50" width="130" height="100" rx="10" fill="var(--card)"/>
+          <path d="M76 76h70M76 94h98M76 112h56" stroke-linecap="round"/>
+          <path d="M150 128h70a8 8 0 0 1 8 8v28a8 8 0 0 1-8 8h-40l-14 12v-12h-16a8 8 0 0 1-8-8v-28a8 8 0 0 1 8-8z" fill="currentColor" stroke="none"/>
+          <circle cx="170" cy="150" r="3" fill="var(--card)" stroke="none"/><circle cx="184" cy="150" r="3" fill="var(--card)" stroke="none"/><circle cx="198" cy="150" r="3" fill="var(--card)" stroke="none"/>
+        </svg>
+        <img src="images/note-rack.png" alt="Screenshot of Note Rack" onerror="this.remove()">
+      </div>
+      <div class="body">
+        <div class="top"><h3>Note Rack</h3><span class="date">February 2022 | Present</span></div>
+        <div class="stack"><button class="chip" data-k="python">Python</button><button class="chip" data-k="javascript">JavaScript</button><button class="chip" data-k="html/css">HTML/CSS</button><button class="chip" data-k="openai api">OpenAI API</button></div>
+        <p>A collaborative study platform that brings notes and tasks into one place. An integrated GPT chatbot gives personalized, real-time study help drawn from the notes a student has written.</p>
+        <details><summary>Details</summary><ul>
+          <li>Engineered the GPT-powered assistant to answer questions from each user's own notes.</li>
+          <li>Designed a WYSIWYG AI Markdown editor that was featured on "There's An AI For That."</li>
+        </ul></details>
+        <ul class="pipes"><li><a href="https://github.com/Eroxl/Note-Rack">GitHub</a></li></ul>
+      </div>
+    </article>
+
+    <article class="project reveal" data-t="web" data-s="javascript">
+      <div class="media g2">
+        <svg viewBox="0 0 260 200" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <circle cx="50" cy="45" r="16" fill="currentColor" opacity=".35"/><circle cx="50" cy="100" r="16" fill="currentColor" opacity=".6"/><circle cx="50" cy="155" r="16" fill="currentColor"/>
+          <path d="M66 45C120 45 120 100 160 100M66 100h94M66 155C120 155 120 100 160 100" stroke-linecap="round"/>
+          <circle cx="190" cy="100" r="32" fill="var(--card)"/>
+          <path d="M178 112V92m12 20V84m12 28V98" stroke-linecap="round" stroke-width="5"/>
+        </svg>
+        <img src="images/gathr.png" alt="Screenshot of Gathr" onerror="this.remove()">
+      </div>
+      <div class="body">
+        <div class="top"><h3>Gathr</h3><span class="date">September 2025 | Present</span></div>
+        <div class="stack"><button class="chip" data-k="javascript">JavaScript</button><span class="chip plain">Audience analytics</span></div>
+        <p>Co-developed a platform that unifies Twitch, YouTube, and Kick audiences for creators, with centralized chat, direct monetization, and audience analytics to help them grow engagement and revenue.</p>
+        <p class="note">gathr.tv is under updates and may be temporarily unavailable.</p>
+        <ul class="pipes"><li><a href="https://gathr.tv">gathr.tv</a></li><li>Under updates</li></ul>
+      </div>
+    </article>
+
+    <article class="project reveal" data-t="ml" data-s="python machine learning">
+      <div class="media g3">
+        <svg viewBox="0 0 260 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+          <path d="M10 70q16-40 32 0t32 0 32 0 32 0 32 0 32 0 32 0"/>
+          <path d="M10 130q16-18 32 0t32 0 24-34 12 62 14-48 12 20 32 0 32 0 32 0" stroke-width="3.5"/>
+          <circle cx="146" cy="130" r="22" stroke-dasharray="4 6" stroke-width="2"/>
+        </svg>
+        <img src="images/vibration-classifier.png" alt="Vibration classifier results" onerror="this.remove()">
+      </div>
+      <div class="body">
+        <div class="top"><h3>Machine Vibration Health Classifier</h3><span class="date">Summer 2026 | Present</span></div>
+        <div class="stack"><button class="chip" data-k="python">Python</button><button class="chip" data-k="machine learning">Machine learning</button><span class="chip plain">Break Through Tech AI</span></div>
+        <p>With industry sponsor MathWorks, training a model to "listen" to the vibrations of a spinning machine part and tell whether it is healthy or broken. Try the live signal demo at the top of the page.</p>
+        <ul class="pipes"><li>Team project</li><li>In progress</li></ul>
+      </div>
+    </article>
+
+    <article class="project reveal" data-t="ml" data-s="python machine learning">
+      <div class="media g4">
+        <svg viewBox="0 0 260 200" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="130" cy="100" r="62" fill="var(--card)"/>
+          <path d="M68 100h124"/><circle cx="130" cy="100" r="16" fill="var(--card)"/><circle cx="130" cy="100" r="6" fill="currentColor" stroke="none"/>
+          <circle cx="40" cy="40" r="8" fill="currentColor" stroke="none"/><circle cx="220" cy="40" r="8" fill="currentColor" stroke="none"/><circle cx="40" cy="165" r="8" fill="currentColor" stroke="none"/><circle cx="220" cy="165" r="8" fill="currentColor" stroke="none"/>
+          <path d="M46 46l30 24M214 46l-30 24M46 160l30-24M214 160l-30-24" stroke-dasharray="3 6"/>
+        </svg>
+        <img src="images/pokemon-agents.png" alt="AI agent tournament" onerror="this.remove()">
+      </div>
+      <div class="body">
+        <div class="top"><h3>AI Agent Gaming Tournament</h3><span class="date">Fall 2026</span></div>
+        <div class="stack"><button class="chip" data-k="python">Python</button><button class="chip" data-k="machine learning">Machine learning</button><span class="chip plain">Game theory</span><span class="chip plain">Team project</span></div>
+        <p>Built AI agents with a team to compete in Pokemon battle tournaments against other agents, and tied for first place in a three-way tie. The same entry in the AI Agent Gaming Tournament 2026 (UCLA Trustworthy AI Lab and SAIR) also plays Werewolf (7 to 16 players), Red Alert real-time strategy, and Honor of Kings 5v5.</p>
+        <details><summary>Details</summary><ul>
+          <li>In platform testing matches in October 2026, the Pokemon policy went 50 to 25 and the Red Alert bot went 22 to 9 against other contestants.</li>
+          <li>Pokemon: minimax draft, a game solver for team preview, and battle search inside the Pokemon Showdown engine. Werewolf: a deterministic policy that reads claims and votes from the public record.</li>
+          <li>Zero invalid actions and no timeouts across real matches, and no language model is called during play.</li>
+        </ul></details>
+        <p class="note">The code repositories are private because the work was done in a group.</p>
+        <ul class="pipes"><li><a href="https://altruagent-game.com/index.html#about">Tournament site</a></li></ul>
+      </div>
+    </article>
+
+    <article class="project reveal" data-t="web ml" data-s="react vite tailwind css fastapi openai api docker firebase">
+      <div class="media g1">
+        <svg viewBox="0 0 260 200" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <rect x="50" y="25" width="160" height="150" rx="10" fill="var(--card)"/>
+          <path d="M70 55h120M70 75h90M70 95h110"/>
+          <rect x="70" y="115" width="60" height="42" rx="5" fill="currentColor" opacity=".3" stroke="none"/>
+          <rect x="140" y="115" width="50" height="42" rx="5" fill="currentColor" opacity=".6" stroke="none"/>
+          <path d="M222 28l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="currentColor" stroke="none"/>
+        </svg>
+        <img src="images/abstract-assistant.png" alt="Screenshot of the GPT Abstract and Poster Assistant" onerror="this.remove()">
+      </div>
+      <div class="body">
+        <div class="top"><h3>GPT Abstract and Poster Assistant</h3><span class="date">June 2025 | August 2025</span></div>
+        <div class="stack"><button class="chip" data-k="react">React</button><button class="chip" data-k="vite">Vite</button><button class="chip" data-k="tailwind css">Tailwind CSS</button><button class="chip" data-k="fastapi">FastAPI</button><button class="chip" data-k="openai api">OpenAI API</button><button class="chip" data-k="docker">Docker</button><button class="chip" data-k="firebase">Firebase</button></div>
+        <p>Built the front end of an AI tool that helps students write research abstracts, suggest citations, and design academic posters. It serves 10,000+ students nationwide.</p>
+        <details><summary>Details</summary><ul>
+          <li>Worked with 6 programmers; designed and tested the interface in Figma, CodeSandbox, and Vercel.</li>
+          <li>Presented BCI neuroprosthetics research analysis at the team's research symposium.</li>
+        </ul></details>
+        <ul class="pipes"><li><a href="https://gpt-abstract-assistant.vercel.app/">Live app</a></li><li><a href="https://www.thinkneuro.org/">thinkneuro.org</a></li></ul>
+      </div>
+    </article>
+
+    <article class="project reveal" data-t="research" data-s="technical writing">
+      <div class="media g4">
+        <svg viewBox="0 0 260 200" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="130" cy="150" r="70" fill="var(--card)"/>
+          <circle cx="105" cy="140" r="9"/><circle cx="150" cy="165" r="6"/><circle cx="160" cy="125" r="5"/>
+          <path d="M130 30v50M95 45l22 40M165 45l-22 40" stroke-dasharray="3 6"/>
+          <rect x="116" y="18" width="28" height="14" rx="4" fill="currentColor" stroke="none"/>
+        </svg>
+        <img src="images/nasa-proposals.png" alt="NASA proposal figure" onerror="this.remove()">
+      </div>
+      <div class="body">
+        <div class="top"><h3>Lunar Ice Detector and Venus Aerobot Proposals</h3><span class="date">June 2024 | July 2025</span></div>
+        <div class="stack"><button class="chip" data-k="technical writing">Technical writing</button><span class="chip plain">NASA L'SPACE</span><span class="chip plain">NASA NCAS</span></div>
+        <p>Authored technical proposals for a LiDAR lunar ice detector and a Venus aerobot mission. As Deputy Project Manager of Resources, led costs, program plan, and labor sections of a 200-page Mission Concept Academy proposal that secured $10,000 in funding.</p>
+        <details><summary>Details</summary><ul>
+          <li>Selected as 1 of 60 from 10,000+ applicants.</li>
+          <li>Wrote autonomous-systems pseudocode for lunar missions and presented an eVTOL capstone at NASA Langley Research Center.</li>
+        </ul></details>
+      </div>
+    </article>
+
+    <article class="project reveal" data-t="research" data-s="python pandas tableau qualtrics">
+      <div class="media g3">
+        <svg viewBox="0 0 260 200" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M40 160h190M40 160V40"/>
+          <rect x="60" y="110" width="28" height="50" rx="3" fill="currentColor" opacity=".35" stroke="none"/>
+          <rect x="100" y="80" width="28" height="80" rx="3" fill="currentColor" opacity=".55" stroke="none"/>
+          <rect x="140" y="95" width="28" height="65" rx="3" fill="currentColor" opacity=".75" stroke="none"/>
+          <rect x="180" y="55" width="28" height="105" rx="3" fill="currentColor" stroke="none"/>
+          <path d="M60 100L114 70l40 15 40-35" stroke-dasharray="2 6"/>
+        </svg>
+        <img src="images/peru-education.png" alt="Visualization of Peruvian higher education data" onerror="this.remove()">
+      </div>
+      <div class="body">
+        <div class="top"><h3>Peruvian Higher Education Data Analysis</h3><span class="date">September 2024 | May 2026</span></div>
+        <div class="stack"><button class="chip" data-k="python">Python</button><button class="chip" data-k="pandas">Pandas</button><button class="chip" data-k="tableau">Tableau</button><button class="chip" data-k="qualtrics">Qualtrics</button></div>
+        <p>As a research assistant for Stanford Ph.D. researchers, designed and administered statistical surveys, cleaned and analyzed results, and built visualizations that surfaced correlations across categories for publications.</p>
+        <ul class="pipes"><li>REP: Stanford Research Intern</li><li><a href="https://profiles.stanford.edu/leo-wong">Stanford profile</a></li></ul>
+      </div>
+    </article>
+
+    <article class="project reveal" data-t="research" data-s="r python">
+      <div class="media g2">
+        <svg viewBox="0 0 260 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M40 160h190M40 160V40" stroke-width="2.5"/>
+          <path d="M50 140l35-20 30 10 38-45 30 15 40-50"/>
+          <circle cx="85" cy="120" r="5" fill="currentColor"/><circle cx="153" cy="85" r="5" fill="currentColor"/><circle cx="223" cy="50" r="5" fill="currentColor"/>
+        </svg>
+        <img src="images/space-settlement.png" alt="Space settlement research figure" onerror="this.remove()">
+      </div>
+      <div class="body">
+        <div class="top"><h3>Space Settlement Research Analytics</h3><span class="date">March 2025 | Present</span></div>
+        <div class="stack"><button class="chip" data-k="r">R</button><button class="chip" data-k="python">Python</button><span class="chip plain">Duckweed Labs</span></div>
+        <p>Ran statistical studies tracking research trends and analyzed engagement data to guide outreach. Presented the DPSD and IGCPF frameworks at the National Space Settlement Summit 2025 at the University of Central Florida.</p>
+        <details><summary>Details</summary><ul><li>Team abstract accepted for ICES 2026.</li><li>Research mentored by UCLA Professor Yingnian Wu (STATS 195 and 199), with early feedback from Professor Michael Tsiang, on optimizing LinkedIn interaction with AI using word clouds and k-means sampling.</li><li>Directed social media and website content strategy; coordinated team portfolios and sponsor component orders.</li></ul></details>
+        <ul class="pipes"><li><a href="https://duckweedlabs.co">duckweedlabs.co</a></li><li><a href="https://online.flipbuilder.com/gfore/yzcd">Featured on page 15</a></li></ul>
+      </div>
+    </article>
+
+    <article class="project reveal" data-t="ml research" data-s="machine learning">
+      <div class="media g1">
+        <svg viewBox="0 0 260 200" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M40 160h190M40 160V40"/>
+          <path d="M40 160C60 70 110 50 230 45" stroke-width="3.5"/>
+          <path d="M40 160L230 45" stroke-dasharray="3 6"/>
+          <circle cx="75" cy="100" r="4" fill="currentColor" stroke="none"/><circle cx="110" cy="80" r="4" fill="currentColor" stroke="none"/><circle cx="160" cy="62" r="4" fill="currentColor" stroke="none"/>
+        </svg>
+        <img src="images/thyroid-ml.png" alt="Thyroid disease analysis" onerror="this.remove()">
+      </div>
+      <div class="body">
+        <div class="top"><h3>Thyroid Disease Analysis with Machine Learning</h3><span class="date">September 2025 | December 2025</span></div>
+        <div class="stack"><button class="chip" data-k="machine learning">Machine learning</button><span class="chip plain">DataFest</span><span class="chip plain">Data visualization</span></div>
+        <p>Led a group of 4 to clean the UCI Thyroid Disease dataset (30+ files), apply machine learning and statistical tests to form and check hypotheses, and present advanced visualizations at DataFest.</p>
+        <details><summary>Details</summary><ul>
+          <li>Built most of the data analysis, menus, and formatting, and organized the data cleaning.</li>
+          <li>Wrote a detailed summary report with about 1.7K lines of code, plus the presentation slides.</li>
+        </ul></details>
+        <ul class="pipes"><li><a href="https://github.com/leowuniv/data_viz-ml-thyroid_disease">GitHub</a></li><li><a href="https://docs.google.com/presentation/d/1BC-7ZgNoAFhakV-Uw3E1XsmOtthBinpzO7zulJ-1MlE/edit?slide=id.p#slide=id.p">Slides</a></li><li><a href="https://docs.google.com/document/d/1B5vMEoB9skE5cg7INPF-EQ4gVo4ERYX5cmhnBq8n-nQ/edit?usp=sharing">Report</a></li></ul>
+      </div>
+    </article>
+
+    <article class="project reveal" data-t="research" data-s="tableau">
+      <div class="media g3">
+        <svg viewBox="0 0 260 200" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="130" cy="100" r="22" fill="var(--card)"/>
+          <circle cx="50" cy="55" r="12" fill="currentColor" stroke="none" opacity=".5"/><circle cx="210" cy="55" r="16" fill="currentColor" stroke="none" opacity=".7"/>
+          <circle cx="55" cy="150" r="16" fill="currentColor" stroke="none" opacity=".8"/><circle cx="205" cy="150" r="10" fill="currentColor" stroke="none" opacity=".5"/>
+          <path d="M60 62l54 28M198 62l-54 28M66 143l50-30M196 146l-50-35"/>
+        </svg>
+        <img src="images/digital-humanities.png" alt="Mental health and digital life visualization" onerror="this.remove()">
+      </div>
+      <div class="body">
+        <div class="top"><h3>Digital Life and Mental Health Analysis</h3><span class="date">September 2025 | December 2025</span></div>
+        <div class="stack"><button class="chip" data-k="tableau">Tableau</button><span class="chip plain">Figma</span><span class="chip plain">Digital Humanities</span></div>
+        <p>As the data specialist on a group of 7, cleaned and extracted datasets, built Tableau visualizations, and read scholarly articles to shape research questions. Presented the project to a class of 150+ students.</p>
+        <ul class="pipes"><li><a href="https://iamchrisescobar.github.io/digital_life_mental_health/#/">Project website</a></li><li><a href="https://github.com/iamchrisescobar/digital_life_mental_health">GitHub</a></li><li><a href="https://public.tableau.com/app/profile/leo.wong8116/vizzes">Tableau profile</a></li></ul>
+      </div>
+    </article>
+
+    <article class="project reveal" data-t="ml" data-s="machine learning">
+      <div class="media g2">
+        <svg viewBox="0 0 260 200" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M60 110l70-55 70 55v50H60z" fill="var(--card)"/>
+          <path d="M112 160v-32h36v32"/>
+          <path d="M30 185h200M40 175l50-12 40-6 50-24 50-20" stroke-dasharray="3 6"/>
+        </svg>
+        <img src="images/house-prices.png" alt="House price prediction results" onerror="this.remove()">
+      </div>
+      <div class="body">
+        <div class="top"><h3>House Price Prediction</h3><span class="date">Kaggle</span></div>
+        <div class="stack"><button class="chip" data-k="machine learning">Machine learning</button><span class="chip plain">Regression</span><span class="chip plain">Cross-validation</span></div>
+        <p>Built predictive models to estimate housing prices and reached a Top 15 ranking on Kaggle. Engineered features such as total square footage and total bathrooms, chose models using AIC, and checked performance with cross-validation.</p>
+      </div>
+    </article>
+
+    <article class="project reveal" data-t="research" data-s="data research">
+      <div class="media g3">
+        <svg viewBox="0 0 260 200" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M20 150C70 110 90 170 140 130s70-30 100-70" />
+          <circle cx="120" cy="90" r="46" fill="var(--card)"/>
+          <circle cx="120" cy="90" r="22" fill="currentColor" stroke="none" opacity=".55"/><circle cx="120" cy="90" r="8" fill="currentColor" stroke="none"/>
+          <path d="M120 22v12M120 146v12M52 90H40M200 90h-12M72 42l8 8M168 138l8 8M168 42l-8 8M72 138l8-8" stroke-width="2"/>
+        </svg>
+        <img src="images/space-apps.png" alt="Light pollution map" onerror="this.remove()">
+      </div>
+      <div class="body">
+        <div class="top"><h3>Glowing Footprint | NASA Space Apps</h3><span class="date">2024</span></div>
+        <div class="stack"><span class="chip plain">Hackathon</span><span class="chip plain">Google Earth</span><span class="chip plain">Data research</span></div>
+        <p>In a 48-hour team hackathon, researched how light pollution affects animals across the U.S., including Puerto Rico and northern Canada. Collected published data and mapped it on Google Earth with color codes for severity, where red marks the most heavily lit areas.</p>
+        <ul class="pipes"><li><a href="https://svchaturvedi9.wixsite.com/glowingfootprint">Project website</a></li><li><a href="https://www.spaceappschallenge.org/nasa-space-apps-2024/find-a-team/clks-orbiters/?tab=details">Challenge page</a></li></ul>
+      </div>
+    </article>
+
+    <article class="project reveal" data-t="web" data-s="javascript">
+      <div class="media g1">
+        <svg viewBox="0 0 260 200" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <rect x="30" y="60" width="90" height="70" rx="14" fill="var(--card)"/><rect x="140" y="70" width="90" height="70" rx="14" fill="var(--card)"/>
+          <circle cx="75" cy="95" r="12" fill="currentColor" stroke="none"/><circle cx="185" cy="105" r="12" fill="currentColor" stroke="none"/>
+          <path d="M120 100h20M60 150h140" stroke-dasharray="3 6"/>
+        </svg>
+        <img src="images/g-pals.png" alt="G-Pals" onerror="this.remove()">
+      </div>
+      <div class="body">
+        <div class="top"><h3>G-Pals</h3><span class="date">September 2022</span></div>
+        <div class="stack"><span class="chip plain">Los Altos Hacks</span><span class="chip plain">Beta</span></div>
+        <p>Built a gaming-duo site for a hackathon where players apply to find partners, helping people who struggle to make friends connect. It aims to reduce the gender gap in gaming and let players of different skill levels play together.</p>
+      </div>
+    </article>
+
+    <article class="project reveal" data-t="research" data-s="r statistics">
+      <div class="media g4">
+        <svg viewBox="0 0 260 200" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M60 60c30-20 60 0 70 40s10 60-20 70-70-30-50-110z" fill="var(--card)"/>
+          <path d="M110 50l-8-22M124 52l8-22M96 58l-18-14"/>
+          <path d="M165 150h70M165 120l15-20 15 14 20-34 15 20" stroke-width="3"/>
+        </svg>
+        <img src="images/carrot-study.png" alt="Carrot consumption study" onerror="this.remove()">
+      </div>
+      <div class="body">
+        <div class="top"><h3>Carrot Consumption and Athletic Performance Study</h3><span class="date">Spring 2026</span></div>
+        <div class="stack"><button class="chip" data-k="r">R</button><span class="chip plain">ANOVA</span><span class="chip plain">Experimental design</span><span class="chip plain">STATS 101B</span><span class="chip plain">Team of 5</span></div>
+        <p>Team experiment testing whether carrot dosage (0 g, 100 g, 300 g) and oxygen exposure (15%, 30%, 40%) change athletic performance. Used a 3x3 factorial design with age as a blocking variable, ran a two-way blocked ANOVA in R on 81 participants in the University of Queensland's Islands virtual experiment platform, and wrote the final report.</p>
+        <details><summary>Details</summary><ul>
+          <li>Used G*Power (power 0.8, effect size 0.4) to set the sample at 81, with 27 participants per age block.</li>
+          <li>Oxygen exposure significantly affected shuttle run performance (p &lt; 0.001); carrot dosage alone did not (p = 0.35).</li>
+          <li>The carrot-by-oxygen interaction narrowly missed significance (p = 0.054), and a Tukey follow-up found that 100 g beat 0 g at 30% oxygen (p = 0.033).</li>
+        </ul></details>
+        <ul class="pipes"><li><a href="https://docs.google.com/document/d/1HpgSkL2bztb7y-EBH2yt8-sWN5ihdkAL5n1QlBOYBVU/edit?tab=t.0">Report</a></li><li><a href="https://docs.google.com/presentation/d/1zQgWFRib_Ja0d8r1BypDKSac3isOBRmdtUXT8RwvnEs/mobilepresent?slide=id.gd362d286f3_1_0">Slides</a></li></ul>
+      </div>
+    </article>
+
+    <article class="project reveal" data-t="research ml" data-s="r statistics">
+      <div class="media g1">
+        <svg viewBox="0 0 260 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M40 160h190M40 160V40" stroke-width="2.5"/>
+          <path d="M50 120l20-30 20 20 20-50 20 40 20-30 20 50 20-40 20 10 20-40"/>
+          <path d="M170 98c15-10 35-6 50 4" stroke-dasharray="3 6" stroke-width="2.5"/>
+        </svg>
+        <img src="images/nba-time-series.png" alt="NBA time series analysis" onerror="this.remove()">
+      </div>
+      <div class="body">
+        <div class="top"><h3>Has the NBA Become More Efficient? A Time Series Analysis</h3><span class="date">June 2026</span></div>
+        <div class="stack"><button class="chip" data-k="r">R</button><span class="chip plain">ARIMA and GARCH</span><span class="chip plain">Time series</span><span class="chip plain">STATS 170</span><span class="chip plain">Individual project</span></div>
+        <p>Individual project, supervised by Professor Tsiang, asking whether the NBA has become measurably more offensively efficient over time and whether those trends can be forecast. Analyzed 77 seasons (1946 to 2023) of game-level data from the Kaggle NBA Database (65,698 rows, 55 columns) in R.</p>
+        <details><summary>Details</summary><ul>
+          <li>Modeled league points per game, three-point attempt rate, true shooting percentage, and a competitive-balance (Gini) series with ARIMA models chosen by AICc and checked with Ljung-Box residual tests.</li>
+          <li>Found a structural break at the 1979 three-point line (p &lt; 0.001) and used a GARCH model to study how scoring volatility differs across eras.</li>
+          <li>Scoring grew about 0.68 points per team per game each season, and the three-point attempt rate rose about 0.9 percentage points per season; a 10-season forecast moved it from about 40% to about 48%.</li>
+          <li>Concluded that the league has become more efficient and, by the Gini measure, shows early signs of improving competitive balance. Noted limits such as missing early-season data and no defensive measures.</li>
+        </ul></details>
+        <ul class="pipes"><li><a href="https://docs.google.com/document/d/1-iRUSutYjaooQ15s37hIUiBYDr6UT43Wyvth5IjSp6I/edit?usp=sharing">Report</a></li></ul>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2 class="reveal">Experience.</h2>
+    <div class="list reveal">
+      <div class="entry"><strong>Duckweed Labs [NASA Seed Fund]</strong><span class="date">March 2025 | Present</span>
+        <p class="role">Project Manager Coordinator &amp; Social Media Manager, Data Scientist Researcher | Pennsylvania</p>
+        <details><summary>Details</summary><ul>
+          <li>Coordinated programmatics and team portfolios as right-hand to the Project Manager, continuing a $10,000 winning proposal from NASA L'SPACE NPWEE; expanded funding requests to $20,000+ and oversaw sponsor component orders.</li>
+          <li>Directed social media and website content strategy, analyzing LinkedIn engagement trends to maximize outreach.</li>
+          <li>Research mentored by UCLA Professor Yingnian Wu (STATS 195 and 199), with early feedback from Professor Michael Tsiang, on optimizing LinkedIn interaction with AI using word clouds and k-means sampling.</li>
+          <li>Ran statistical studies in R and Python tracking research trends; presented the DPSD and IGCPF frameworks at the National Space Settlement Summit 2025 at the University of Central Florida.</li>
+        </ul></details></div>
+      <div class="entry"><strong>Raytheon Technologies (RTX)</strong><span class="date">June 2023 | August 2026</span>
+        <p class="role">Team Lead Engineering Facilitator, NAF Engineering Intern | Virginia / Remote</p>
+        <details><summary>Details</summary><ul>
+          <li>As Facilitator, led daily sessions for about 40 interns in teams of 5 to 6, monitored progress, and gave feedback to help interns develop solutions and troubleshoot issues.</li>
+          <li>As an engineering intern, created a project on career and engineering competency development, evaluated by RTX STEM professionals.</li>
+          <li>Presented NoteD, an advanced note-taking add-on for students who struggle with handwritten notes, built primarily in Figma.</li>
+        </ul></details></div>
+      <div class="entry"><strong>REP: Stanford Research Intern</strong><span class="date">September 2024 | May 2026</span>
+        <p class="role">Research Assistant | California</p>
+        <details><summary>Details</summary><ul>
+          <li>Collected and visualized survey data in Tableau for Stanford Ph.D. researchers, pre-testing designs for publications on Peruvian higher education.</li>
+          <li>Designed and administered Qualtrics statistical surveys, then cleaned and analyzed results in Python and Pandas to surface cross-category correlations.</li>
+        </ul></details></div>
+      <div class="entry"><strong>ThinkNeuro, LLC</strong><span class="date">June 2025 | August 2025</span>
+        <p class="role">Artificial Intelligence Intern | Remote</p>
+        <details><summary>Details</summary><ul>
+          <li>Built the front end of a GPT-powered Abstract &amp; Poster Assistant used by 10,000+ students nationwide, using React, Vite, and Tailwind CSS.</li>
+          <li>Collaborated with 6 programmers to design and test the UI in Figma; presented BCI neuroprosthetics research analysis at the team's research symposium.</li>
+        </ul></details>
+        <p><a href="https://www.thinkneuro.org/">thinkneuro.org</a></p></div>
+      <div class="entry"><strong>NASA L'SPACE and Data Specialist Intern</strong><span class="date">June 2024 | July 2025</span>
+        <p class="role">Data Researcher, Deputy Project Manager of Resources | Arizona and Virginia</p>
+        <details><summary>Details</summary><ul>
+          <li>Authored technical proposals (LiDAR lunar ice detector, Venus aerobot mission), securing $10,000 in funding from a 200-page Mission Concept Academy proposal; led programmatics and the costs, program plan, and labor sections.</li>
+          <li>Selected as 1 of 60 from 10,000+ applicants; presented an eVTOL capstone project at NASA Langley Research Center and wrote autonomous-systems pseudocode in a software specialist job simulation.</li>
+          <li>On the Mission 3 advanced air mobility team, used ethnographic research methods that a reviewer praised as rare at the undergraduate level.</li>
+        </ul></details></div>
+      <div class="entry"><strong>PilotCity</strong><span class="date">October 2021 | August 2022</span>
+        <p class="role">Fashioneer, Intern | California</p>
+        <details><summary>Details</summary><ul>
+          <li>Attended weekly check-ins and used Figma, flowcharts, videos, and 3D models while researching the latest technology trends.</li>
+          <li>Programmed a futuristic Roblox game that teaches younger kids about current tech trends and encourages closing the gender gap.</li>
+          <li>Led a team to build a multi-step paid course on Mighty Networks to reduce the gender gap in STEM.</li>
+        </ul></details></div>
+    </div>
+    <h2 class="reveal" style="margin-top:56px">Leadership.</h2>
+    <div class="list reveal">
+      <div class="entry"><strong>Break Through Tech AI Fellow | Cornell Tech, New York, NY</strong><span class="date">April 2026 | Present</span>
+        <details><summary>Details</summary><ul>
+          <li>Completed a Python bootcamp and Summer ML Foundations coursework, with weekly machine learning meetings throughout the summer term.</li>
+          <li>Partnering with industry sponsors, including MathWorks, on technical machine learning projects.</li>
+          <li>Engaging in AI career services programming, including professional development workshops and career mentorship.</li>
+        </ul></details></div>
+      <div class="entry"><strong>SADBEEF Club | Founder</strong><span class="date">Founded June 2024</span>
+        <p>Founded the Statistical Analysis Data and Business Economics Evaluation Finance Club at West Valley College and led it as president.</p></div>
+      <div class="entry"><strong>UCLA Track &amp; Field | Long Jump and Triple Jump</strong><span class="date">1 year</span>
+        <details><summary>Details</summary><ul>
+          <li>Team jumps ranking leader; competed against Division I schools at regional and conference competitions while keeping a strong academic standing.</li>
+          <li>Returned to Milpitas High School to coach current jumpers on technique.</li>
+        </ul></details></div>
+      <div class="entry"><strong>AeroTech MHS | Officer, and The American Rocketry Challenge | Presentation Team</strong><span class="date">April 2022 | June 2024</span>
+        <details><summary>Details</summary><ul>
+          <li>Placed 2nd nationally in 2024 ($1,500) and top 5 in 2023, competing against 798 teams in 2023 and 922 teams in 2024.</li>
+          <li>Taught weekly sessions on rocket components, code, and Arduinos, and partnered with STEM Girls to teach physics activities to 60+ kids.</li>
+        </ul></details></div>
+      <div class="entry"><strong>DragonRiders Esports | Branch Leadership Manager</strong><span class="date">April 2019 | Present</span>
+        <p>Directed branch operations and cross-platform content strategy for a multi-million-view esports organization, managing teams and content creators. <a href="https://site.dragonriders.xyz/">Website</a></p></div>
+      <div class="entry"><strong>Media Management | Editor, YouTuber, Influencer Manager</strong><span class="date">June 2018 | Present</span>
+        <p>Video editing, YouTube content, and influencer management.</p></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2 class="reveal">Education.</h2>
+    <div class="list reveal">
+      <div class="entry"><strong>University of California, Los Angeles | Los Angeles, CA</strong><span class="date">Expected Spring 2027</span>
+        <p>B.S. in Statistics &amp; Data Science, Minors in Data Science Engineering and Film, TV, &amp; Digital Media | GPA 3.9 / 4.0</p>
+        <p>Coursework: R Programming | Statistical Modeling and Probability | Spatial and Network Visualizations | Text Analysis | Digital Humanities</p>
+        <p>Awards: Star One Scholarship (2025 Finalist) | Tung Goon Bo On Association Academic Scholarship (4x) | UCLA Honors | TARC National Rocketry Challenge 2nd Place</p>
+      <p>Certifications: Google Business Intelligence | Google Advanced Data Analytics | Google Data Analytics (SQL, R) <a href="https://www.credly.com/users/leo-wong.79b44aed">Credly badges</a></p>
+      <p>Course projects: NBA efficiency time series analysis (STATS 170) | Carrot consumption and oxygen availability experiment (STATS 101B) | R package with documentation</p></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="reveal">Skills.</h2>
+    <p class="sub reveal">Tap a skill to highlight the projects that use it.</p>
+    <div class="skillrows reveal">
+      <div class="skillrow"><b>Languages</b><div><button class="chip" data-k="python">Python</button><button class="chip" data-k="r">R</button><button class="chip" data-k="javascript">JavaScript</button><button class="chip" data-k="html/css">HTML/CSS</button><span class="chip plain">C++</span><span class="chip plain">SQL</span></div></div>
+      <div class="skillrow"><b>Frameworks</b><div><button class="chip" data-k="react">React</button><button class="chip" data-k="vite">Vite</button><button class="chip" data-k="tailwind css">Tailwind CSS</button><button class="chip" data-k="fastapi">FastAPI</button><button class="chip" data-k="pandas">Pandas</button></div></div>
+      <div class="skillrow"><b>Tools</b><div><button class="chip" data-k="tableau">Tableau</button><button class="chip" data-k="docker">Docker</button><button class="chip" data-k="firebase">Firebase</button><button class="chip" data-k="qualtrics">Qualtrics</button><button class="chip" data-k="openai api">OpenAI API</button><span class="chip plain">Figma</span><span class="chip plain">GitHub</span><span class="chip plain">Matplotlib</span><span class="chip plain">ggplot2</span><span class="chip plain">Jupyter</span><span class="chip plain">Adobe Creative Cloud</span><span class="chip plain">Siemens NX CAD</span></div></div>
+      <div class="skillrow"><b>Spoken</b><div><span class="chip plain">English</span><span class="chip plain">Cantonese</span></div></div>
+    </div>
+  </section>
+</div>
+</main>
+
+<dialog id="resume" aria-label="Resume">
+  <div class="dbar"><strong>Leo Wong | Resume</strong><span><a href="Leo_Wong_Resume_Website_F26.pdf" target="_blank" rel="noopener">Open in new tab</a><a href="Leo_Wong_Resume_Website_F26.pdf" download>Download</a><button type="button" id="closeResume">Close</button></span></div>
+  <iframe src="" title="Resume PDF" data-src="Leo_Wong_Resume_Website_F26.pdf"></iframe>
+</dialog>
+
+<footer>
+  <div class="wrap">&copy; <span id="yr"></span> Leo Wong | <a href="mailto:leowuniv@gmail.com">leowuniv@gmail.com</a></div>
+</footer>
+
+<script>
+  // Theme toggle
+  const root = document.documentElement, tbtn = document.getElementById("theme");
+  const isDark = () => root.dataset.theme === "dark" || (root.dataset.theme === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+  const syncLabel = () => { tbtn.textContent = isDark() ? "Light" : "Dark"; };
+  tbtn.addEventListener("click", () => { root.dataset.theme = isDark() ? "light" : "dark"; syncLabel(); });
+  syncLabel();
+
+  // Filters + skill highlighting
+  const cards = [...document.querySelectorAll(".project")];
+  const fbtns = document.querySelectorAll("#filters button");
+  const note = document.getElementById("skillnote");
+  let activeFilter = "all", activeSkill = null;
+  function render() {
+    cards.forEach(c => {
+      c.hidden = !(activeFilter === "all" || c.dataset.t.split(" ").includes(activeFilter));
+      const has = activeSkill && (" " + c.dataset.s + " ").includes(" " + activeSkill + " ");
+      c.classList.toggle("dim", !!activeSkill && !has);
+    });
+    document.querySelectorAll("[data-k]").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === activeSkill ? "true" : "false"));
+    if (activeSkill) {
+      const n = cards.filter(c => !c.hidden && (" " + c.dataset.s + " ").includes(" " + activeSkill + " ")).length;
+      note.innerHTML = "Showing " + n + " project" + (n === 1 ? "" : "s") + " using <b></b>.<button type='button' id='clr'>Clear</button>";
+      note.querySelector("b").textContent = activeSkill;
+      document.getElementById("clr").addEventListener("click", () => { activeSkill = null; render(); });
+    } else note.textContent = "";
+  }
+  fbtns.forEach(b => b.addEventListener("click", () => {
+    activeFilter = b.dataset.f;
+    fbtns.forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    render();
+  }));
+  document.querySelectorAll("[data-k]").forEach(b => b.addEventListener("click", () => {
+    activeSkill = activeSkill === b.dataset.k ? null : b.dataset.k;
+    render();
+    if (activeSkill && b.closest("#skills")) document.getElementById("projects").scrollIntoView();
+  }));
+
+  // Hero waveform demo (simulated signal)
+  const wave = document.getElementById("wave"), status = document.getElementById("status"), flip = document.getElementById("flip");
+  let faulty = false, t = 0;
+  function noise(i) { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x) - 0.5; }
+  function draw() {
+    let d = "";
+    for (let x = 0; x <= 320; x += 2) {
+      let y = 60 + Math.sin((x + t) * 0.07) * 24;
+      if (faulty) y += Math.sin((x + t) * 0.55) * 8 + noise(Math.floor((x + t) / 2)) * 32;
+      d += (x ? "L" : "M") + x + " " + y.toFixed(1);
+    }
+    wave.setAttribute("d", d);
+  }
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  (function loop() { if (!still) t += 1.2; draw(); requestAnimationFrame(loop); })();
+  flip.addEventListener("click", () => {
+    faulty = !faulty;
+    status.textContent = faulty ? "Fault detected" : "Healthy";
+    status.className = faulty ? "bad" : "ok";
+    flip.textContent = faulty ? "Reset to healthy" : "Simulate a fault";
+  });
+
+  // Resume popup
+  const rd = document.getElementById("resume"), rf = rd.querySelector("iframe");
+  document.getElementById("openResume").addEventListener("click", () => { if (!rf.getAttribute("src")) rf.src = rf.dataset.src; rd.showModal(); });
+  document.getElementById("closeResume").addEventListener("click", () => rd.close());
+  rd.addEventListener("click", e => { if (e.target === rd) rd.close(); });
+
+  // Scroll reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  // Fidget spinner
+  const fid = document.getElementById("fidget"), fsvg = fid.firstElementChild;
+  let fang = 0, fvel = 0, fraf = null;
+  function ftick() { fang += fvel; fvel *= 0.985; fsvg.style.transform = "rotate(" + fang + "deg)"; if (Math.abs(fvel) > 0.05) fraf = requestAnimationFrame(ftick); else fraf = null; }
+  fid.addEventListener("click", () => { fvel = Math.min(fvel + 24, 70); if (!fraf) fraf = requestAnimationFrame(ftick); });
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
